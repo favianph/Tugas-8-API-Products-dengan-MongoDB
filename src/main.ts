@@ -1,0 +1,20 @@
+import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  // Aktifkan validasi otomatis berdasarkan class-validator di DTO
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, // hapus field yang tidak terdaftar di DTO
+      forbidNonWhitelisted: false,
+      transform: true, // auto transform tipe data (misal string -> number)
+    }),
+  );
+
+  await app.listen(process.env.PORT ?? 3000);
+  console.log(`Application is running on: ${await app.getUrl()}`);
+}
+bootstrap();
